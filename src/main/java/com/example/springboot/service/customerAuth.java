@@ -1,11 +1,14 @@
 package com.example.springboot.service;
 import com.example.springboot.repository.userRepo;
-public class customerAuth {
+import com.example.springboot.serviceAbstraction.authAbstraction;
+
+public class customerAuth extends authAbstraction {
     userRepo user;
 
     public customerAuth(userRepo user) {
         this.user = user;
     }
+    @Override
     public boolean login(String userName,String password){
         if(user.isUser(userName.toLowerCase(),password)){
             System.out.println("User Logged in");
@@ -14,6 +17,7 @@ public class customerAuth {
         System.out.println("User not found");
         return false;
     }
+    @Override
     public void signup(String userName,String password){
        if(user.createUser(userName,password)){
            System.out.println("user created");

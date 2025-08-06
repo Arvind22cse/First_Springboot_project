@@ -1,8 +1,11 @@
 package com.example.springboot.service;
 
-public class adminAuth {
+import com.example.springboot.serviceAbstraction.authAbstraction;
+
+public class adminAuth extends authAbstraction {
     private String adminName="admin";
     private String adminpassword="admin23";
+    @Override
     public boolean login(String userName,String password){
         if (userName.equals(adminName) && password.equals(adminpassword)) {
 
